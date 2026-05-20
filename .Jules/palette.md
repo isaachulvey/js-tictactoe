@@ -1,0 +1,3 @@
+## 2025-05-15 - [Enhanced Accessibility and Micro-interactions]
+**Learning:** Converting non-semantic elements (like `section`) to semantic `button` elements provides immediate keyboard accessibility and screen reader support. However, in projects with global button styles, these new buttons must explicitly override properties like `min-width`, `max-width`, `text-transform`, and `padding` to avoid breaking specific layouts like game boards or grids.
+**Action:** Always check for global CSS rules targeting `button` when introducing new semantic buttons, and apply surgical overrides to maintain layout integrity.

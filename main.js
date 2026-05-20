@@ -1,6 +1,6 @@
 import { TicTacToe } from './logic.js';
 
-const game = new TicTacToe();
+let game = new TicTacToe();
 
 // Sets up event listeners for each cell
 const cells = document.querySelectorAll('.cell');
@@ -76,6 +76,8 @@ function executeMove(selection, target) {
 
     console.log(`Valid move. ${result.selection}, ${result.turn}`);
     target.innerHTML = result.turn;
+    target.disabled = true;
+    target.setAttribute('aria-label', `Cell ${selection}, marked with ${result.turn}`);
 
     if (result.winner) {
         msg.classList.add('winner');
@@ -86,6 +88,7 @@ function executeMove(selection, target) {
                 document.getElementById(id).classList.add('win-highlight');
             });
         }
+        disableAllCells();
     } else if (result.stalemate) {
         msg.classList.add('stalemate');
         msg.innerHTML = 'Stalemate!';
@@ -96,6 +99,10 @@ function executeMove(selection, target) {
             triggerAiMove();
         }
     }
+}
+
+function disableAllCells() {
+    Array.from(cells).forEach(cell => cell.disabled = true);
 }
 
 function triggerAiMove() {
@@ -116,5 +123,30 @@ function speak(announceWinner) {
 }
 
 window.reset = function() {
-    window.location.reload();
+    const wasAiMode = game.isAiMode;
+    game = new TicTacToe();
+    if (wasAiMode) {
+        game.setAiMode(true);
+    }
+
+    // Reset UI
+    msg.classList.remove('winner', 'stalemate');
+    msg.innerHTML = '';
+    updateMessage();
+
+    Array.from(cells).forEach(cell => {
+        cell.innerHTML = '';
+        cell.disabled = false;
+        cell.classList.remove('win-highlight');
+        cell.setAttribute('aria-label', `Cell ${cell.id}, empty`);
+    });
+
+    aiToggle.disabled = false;
+    aiToggle.style.opacity = 1;
+    aiToggle.style.cursor = 'pointer';
+
+    // If AI goes first after reset
+    if (game.isAiMode && game.turn !== game.humanPlayer) {
+        triggerAiMove();
+    }
 };
