@@ -76,6 +76,8 @@ function executeMove(selection, target) {
 
     console.log(`Valid move. ${result.selection}, ${result.turn}`);
     target.innerHTML = result.turn;
+    target.setAttribute('aria-label', `Cell ${selection}, marked with ${result.turn}`);
+    target.disabled = true;
 
     if (result.winner) {
         msg.classList.add('winner');
@@ -116,5 +118,37 @@ function speak(announceWinner) {
 }
 
 window.reset = function() {
-    window.location.reload();
+    // Reset internal game state
+    const isAiMode = game.isAiMode;
+    game.board = new Map([
+        ['1', 'a'], ['2', 'b'], ['3', 'c'],
+        ['4', 'd'], ['5', 'e'], ['6', 'f'],
+        ['7', 'g'], ['8', 'h'], ['9', 'i'],
+    ]);
+    game.turn = game.getRandomTurn();
+    game.winner = false;
+    game.moves = 0;
+    game.isGameOver = false;
+    game.setAiMode(isAiMode);
+
+    // Reset UI
+    cells.forEach(cell => {
+        cell.innerHTML = '';
+        cell.disabled = false;
+        cell.setAttribute('aria-label', `Cell ${cell.id}, empty`);
+        cell.classList.remove('win-highlight');
+    });
+
+    msg.className = '';
+    updateMessage();
+
+    // Reset AI Toggle state
+    aiToggle.disabled = false;
+    aiToggle.style.opacity = 1;
+    aiToggle.style.cursor = 'pointer';
+
+    // If AI goes first
+    if (game.isAiMode && game.turn !== game.humanPlayer) {
+        triggerAiMove();
+    }
 };
