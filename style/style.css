@@ -78,6 +78,19 @@ h3 {
     transition: background-color 0.5s ease;
 }
 
+.cell:focus-visible, button:focus-visible {
+    outline: 3px solid var(--btn-bg);
+    outline-offset: -3px;
+}
+
+.cell:hover, button:hover {
+    background-color: rgba(0, 0, 0, 0.1);
+}
+
+.dark-theme .cell:hover, .dark-theme button:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
 /* Remove outer borders to maintain the original look */
 .top { border-top: none; }
 .bot { border-bottom: none; }

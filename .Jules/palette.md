@@ -1,0 +1,3 @@
+## 2026-05-23 - [Accessibility & Keyboard Navigation]
+**Learning:** Standard interactive elements like Tic Tac Toe cells require explicit `role="button"` and `tabindex="0"` when implemented using `section` or `div` tags to be discoverable by screen readers and accessible via keyboard. Additionally, `:focus-visible` is crucial for providing visual feedback to keyboard users without affecting mouse users' experience.
+**Action:** Always ensure non-semantic interactive elements have appropriate ARIA roles and are reachable via tab order. Dynamically update `aria-label` to provide state changes (like 'X' or 'O' placement) to assistive technologies.
