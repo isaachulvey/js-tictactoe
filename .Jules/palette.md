@@ -1,0 +1,3 @@
+## 2025-05-15 - Prefer Manual State Reset over Page Reload
+**Learning:** Using `location.reload()` for game resets can be a jarring experience for users and may disrupt accessibility states. Implementing a manual reset function ensures that only necessary parts of the UI are cleared, while maintaining persistent states like theme preferences and providing a smoother transition for screen readers. It also allows for explicit resetting of ARIA attributes (like `aria-label`) which might otherwise remain stale if not handled correctly.
+**Action:** Always implement explicit state reset logic for interactive components to ensure a seamless and accessible user experience across multiple sessions or rounds.

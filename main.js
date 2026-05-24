@@ -1,10 +1,18 @@
 import { TicTacToe } from './logic.js';
 
-const game = new TicTacToe();
+let game = new TicTacToe();
 
 // Sets up event listeners for each cell
 const cells = document.querySelectorAll('.cell');
-Array.from(cells).forEach(element => element.addEventListener('click', move));
+Array.from(cells).forEach(element => {
+    element.addEventListener('click', move);
+    element.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            move(event);
+        }
+    });
+});
 
 const msg = document.querySelector('#msg');
 const aiToggle = document.querySelector('#aiToggle');
@@ -53,7 +61,7 @@ function toggleTheme() {
 function move(event) {
     if (game.isAiMode && game.turn !== game.humanPlayer) return; // Prevent clicking during AI turn
 
-    const target = event.target;
+    const target = event.currentTarget || event.target;
     const selection = target.id;
 
     executeMove(selection, target);
@@ -76,6 +84,7 @@ function executeMove(selection, target) {
 
     console.log(`Valid move. ${result.selection}, ${result.turn}`);
     target.innerHTML = result.turn;
+    target.setAttribute('aria-label', `Cell ${selection}, ${result.turn}`);
 
     if (result.winner) {
         msg.classList.add('winner');
@@ -116,5 +125,33 @@ function speak(announceWinner) {
 }
 
 window.reset = function() {
-    window.location.reload();
+    // Keep AI mode if it was enabled
+    const wasAiMode = game.isAiMode;
+
+    game = new TicTacToe();
+
+    if (wasAiMode) {
+        game.setAiMode(true);
+    }
+
+    // Reset UI
+    cells.forEach(cell => {
+        cell.innerHTML = '';
+        cell.setAttribute('aria-label', `Cell ${cell.id}, Empty`);
+        cell.classList.remove('win-highlight');
+    });
+
+    msg.innerHTML = '';
+    msg.classList.remove('winner', 'stalemate');
+
+    aiToggle.disabled = false;
+    aiToggle.style.opacity = 1;
+    aiToggle.style.cursor = 'pointer';
+
+    updateMessage();
+
+    // If AI goes first in the new game
+    if (game.isAiMode && game.turn !== game.humanPlayer) {
+        triggerAiMove();
+    }
 };
