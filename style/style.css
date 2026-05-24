@@ -12,6 +12,7 @@
     --win-text: #000000;
     --msg-winner: red;
     --msg-stalemate: darkblue;
+    --cell-hover: #f0f0f0;
 }
 
 .dark-theme {
@@ -25,6 +26,7 @@
     --win-text: #50fa7b; /* Dracula Green for winning marks */
     --msg-winner: #ff5555; /* Dracula Red */
     --msg-stalemate: #8be9fd; /* Dracula Cyan */
+    --cell-hover: #3d4451;
 }
 
 *, *::before, *::after {
@@ -75,7 +77,11 @@ h3 {
     font-size: calc(var(--cell-size) * 0.5);
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.5s ease;
+    transition: background-color 0.3s ease;
+}
+
+.cell:hover {
+    background-color: var(--cell-hover);
 }
 
 /* Remove outer borders to maintain the original look */
@@ -113,6 +119,15 @@ button {
     min-width: 150px;
     max-width: 250px;
     transition: background-color 0.3s;
+}
+
+button:hover {
+    opacity: 0.8;
+}
+
+.cell:focus-visible, button:focus-visible {
+    outline: 3px solid var(--btn-bg);
+    outline-offset: -3px;
 }
 
 .win-highlight {
