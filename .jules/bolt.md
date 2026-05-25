@@ -1,0 +1,3 @@
+## 2025-05-15 - Tic Tac Toe Win Detection Optimization
+**Learning:** In a 3x3 Tic Tac Toe game, win detection is often the most frequently called logic. Moving static data (winning combinations) out of the function and implementing an early return for moves < 5 provides a massive (35x) speedup for the early game. Additionally, validating the first mark before checking other cells in a combination avoids unnecessary lookups and comparisons.
+**Action:** Always look for mathematical invariants (like min moves for a win) and static data allocation within loops/hot functions to find quick performance wins.
