@@ -75,7 +75,20 @@ h3 {
     font-size: calc(var(--cell-size) * 0.5);
     cursor: pointer;
     user-select: none;
-    transition: background-color 0.5s ease;
+    transition: background-color 0.3s ease, outline 0.1s ease;
+}
+
+.cell:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark-theme .cell:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.cell:focus-visible {
+    outline: 3px solid var(--btn-bg);
+    outline-offset: -3px;
 }
 
 /* Remove outer borders to maintain the original look */
@@ -113,6 +126,15 @@ button {
     min-width: 150px;
     max-width: 250px;
     transition: background-color 0.3s;
+}
+
+button:hover {
+    filter: brightness(1.1);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--btn-bg);
+    outline-offset: 2px;
 }
 
 .win-highlight {
