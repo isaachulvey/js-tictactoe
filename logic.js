@@ -1,3 +1,9 @@
+const WINNING_COMBINATIONS = [
+    ['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], // Rows
+    ['1', '4', '7'], ['2', '5', '8'], ['3', '6', '9'], // Cols
+    ['1', '5', '9'], ['3', '5', '7']                // Diagonals
+];
+
 export class TicTacToe {
     constructor() {
         this.board = new Map([
@@ -64,16 +70,20 @@ export class TicTacToe {
         this.turn = this.turn === "X" ? "O" : "X";
     }
 
+    /**
+     * Checks if there's a winner.
+     * Optimization: Added early return for moves < 5 and cached Map lookups.
+     */
     checkWinner() {
-        const winningCombinations = [
-            ['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], // Rows
-            ['1', '4', '7'], ['2', '5', '8'], ['3', '6', '9'], // Cols
-            ['1', '5', '9'], ['3', '5', '7']                // Diagonals
-        ];
+        // A win requires at least 5 moves (3 by the first player, 2 by the second)
+        if (this.moves < 5) return null;
 
-        for (const combo of winningCombinations) {
-            if (this.board.get(combo[0]) === this.board.get(combo[1]) &&
-                this.board.get(combo[0]) === this.board.get(combo[2])) {
+        for (const combo of WINNING_COMBINATIONS) {
+            const first = this.board.get(combo[0]);
+            // Only check the rest of the combo if the first cell is marked by a player
+            if ((first === 'X' || first === 'O') &&
+                first === this.board.get(combo[1]) &&
+                first === this.board.get(combo[2])) {
                 return combo;
             }
         }
