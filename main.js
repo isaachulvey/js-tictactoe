@@ -4,7 +4,15 @@ const game = new TicTacToe();
 
 // Sets up event listeners for each cell
 const cells = document.querySelectorAll('.cell');
-Array.from(cells).forEach(element => element.addEventListener('click', move));
+Array.from(cells).forEach(element => {
+    element.addEventListener('click', move);
+    element.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            move(e);
+        }
+    });
+});
 
 const msg = document.querySelector('#msg');
 const aiToggle = document.querySelector('#aiToggle');
@@ -76,6 +84,7 @@ function executeMove(selection, target) {
 
     console.log(`Valid move. ${result.selection}, ${result.turn}`);
     target.innerHTML = result.turn;
+    target.setAttribute('aria-label', `Cell ${selection}, ${result.turn}`);
 
     if (result.winner) {
         msg.classList.add('winner');
