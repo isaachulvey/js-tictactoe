@@ -1,0 +1,3 @@
+## 2025-05-15 - Accessibility for Tic Tac Toe
+**Learning:** Converting static layout elements (like `section`) into interactive components requires `role="button"`, `tabindex="0"`, `keydown` listeners (Enter/Space), and distinct `:focus-visible` styles to ensure a complete non-mouse experience. Also, using `role="grid"` for a game board requires a specific internal structure (`row` > `gridcell`); for simple layouts, `role="region"` with a descriptive `aria-label` is often more robust and less prone to semantic errors.
+**Action:** Always verify ARIA parent-child relationships when using complex roles like `grid`. Use `role="region"` for grouped interactive elements if a full grid structure is not implemented.

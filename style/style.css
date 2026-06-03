@@ -115,6 +115,11 @@ button {
     transition: background-color 0.3s;
 }
 
+button:focus-visible, .cell:focus-visible {
+    outline: 3px solid var(--btn-bg);
+    outline-offset: -3px;
+}
+
 .win-highlight {
     background-color: var(--win-bg) !important;
     color: var(--win-text) !important;
