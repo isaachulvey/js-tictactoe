@@ -1,3 +1,9 @@
+const WINNING_COMBINATIONS = [
+    ['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], // Rows
+    ['1', '4', '7'], ['2', '5', '8'], ['3', '6', '9'], // Cols
+    ['1', '5', '9'], ['3', '5', '7']                // Diagonals
+];
+
 export class TicTacToe {
     constructor() {
         this.board = new Map([
@@ -65,15 +71,18 @@ export class TicTacToe {
     }
 
     checkWinner() {
-        const winningCombinations = [
-            ['1', '2', '3'], ['4', '5', '6'], ['7', '8', '9'], // Rows
-            ['1', '4', '7'], ['2', '5', '8'], ['3', '6', '9'], // Cols
-            ['1', '5', '9'], ['3', '5', '7']                // Diagonals
-        ];
+        // Optimization: A win is impossible before the 5th move
+        if (this.moves < 5) return null;
 
-        for (const combo of winningCombinations) {
-            if (this.board.get(combo[0]) === this.board.get(combo[1]) &&
-                this.board.get(combo[0]) === this.board.get(combo[2])) {
+        for (let i = 0; i < WINNING_COMBINATIONS.length; i++) {
+            const combo = WINNING_COMBINATIONS[i];
+            const first = this.board.get(combo[0]);
+
+            // Optimization: Short-circuit if first cell is not a player mark
+            // or if it doesn't match the other cells in the combination
+            if ((first === 'X' || first === 'O') &&
+                first === this.board.get(combo[1]) &&
+                first === this.board.get(combo[2])) {
                 return combo;
             }
         }
